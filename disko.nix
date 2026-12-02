@@ -3,18 +3,18 @@
     disk = {
       main = {
         type = "disk";
-        device = "/dev/nvme0n1";
+        device = "/dev/vda"; # Virt-Manager VirtIO default (change to /dev/sda if using SATA)
         content = {
           type = "gpt";
           partitions = {
             ESP = {
-              size = "1G"; # Adjust based on how many kernel images you want
+              size = "1G";
               type = "EF00";
               content = {
                 type = "filesystem";
                 format = "vfat";
                 mountpoint = "/boot";
-                mountOptions = [ "umask=0077" ]; # To ensure only root user can read/write
+                mountOptions = [ "umask=0077" ];
               };
             };
             luks = {
@@ -22,6 +22,7 @@
               content = {
                 type = "luks";
                 name = "crypted";
+                askPassword = true;
                 settings = {
                   allowDiscards = true;
                 };
@@ -56,7 +57,7 @@
                         "noatime"
                         "nodatacow"
                       ];
-                      swap.swapfile.size = "24G";
+                      swap.swapfile.size = "8G"; # Lowered from 24G for VM; adjust to match your VM RAM
                     };
                   };
                 };
