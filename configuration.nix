@@ -1,8 +1,9 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+  ];
 
   boot = {
     loader.systemd-boot.enable = true;
@@ -10,7 +11,6 @@
     kernelPackages = pkgs.linuxPackages_latest;
     plymouth.enable = true;
     plymouth.theme = "bgrt";
-    initrd.systemd.enable = true;
     initrd.verbose = false;
     consoleLogLevel = 0;
     # Run "btrfs inspect-internal map-swapfile -r /swap/swapfile" and replace 533760
@@ -19,7 +19,10 @@
   };
 
   swapDevices = [ { device = "/swap/swapfile"; priority = 0; } ];
-  systemd.sleep.extraConfig = "HibernateDelaySec=30m";
+
+  systemd.sleep.settings.Sleep = {
+    HibernateDelaySec = "30m";
+  };
 
   nix.gc = {
     automatic = true;
@@ -30,7 +33,7 @@
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
-  time.timeZone = "Asia/Kolkata";
+  time.timeZone = "Europe/Paris";
 
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
@@ -66,6 +69,5 @@
     git
   ];
 
-  system.stateVersion = "25.11";
-
+  system.stateVersion = "26.11";
 }
