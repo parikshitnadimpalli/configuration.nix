@@ -1,1 +1,3 @@
-Default configuration.nix file for NixOS
+# nixos
+
+Unified NixOS flake configuration (combined configuration.nix and disko.nix).
