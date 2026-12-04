@@ -113,6 +113,12 @@
     };
 
     dev = {
+      antigravity.enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Enable Google Antigravity CLI (agy), Desktop Hub, IDE, ACP server, and sandbox/browser helpers.";
+      };
+
       containers.enable = lib.mkOption {
         type = lib.types.bool;
         default = true;

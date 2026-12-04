@@ -35,6 +35,7 @@ Modular, declarative NixOS flake configuration for a bare-metal **Framework Lapt
     │   └── waydroid.nix        # Waydroid Android container runtime
     └── dev/
         ├── default.nix
+        ├── antigravity.nix     # Antigravity CLI (agy), Desktop Hub, IDE, ACP server, bubblewrap, Chromium
         ├── containers.nix      # Docker (active on boot), Compose, lazydocker, devcontainer, Podman, Distrobox + DistroShelf/BoxBuddy
         └── tools.nix           # direnv + nix-direnv, devenv, nil, nixfmt, deadnix, git-lfs
 ```

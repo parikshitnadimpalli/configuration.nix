@@ -78,6 +78,7 @@
         bazzite-utilities = ./modules/bazzite/utilities.nix;
         virtualisation = ./modules/virtualisation;
         dev = ./modules/dev;
+        antigravity = ./modules/dev/antigravity.nix;
       };
 
       formatter.${system} = pkgs.nixfmt;
