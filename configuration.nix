@@ -1,38 +1,12 @@
-{ config, pkgs, ... }:
+{ ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
   ];
 
-  boot = {
-    loader.systemd-boot.enable = true;
-    loader.efi.canTouchEfiVariables = true;
-    kernelPackages = pkgs.linuxPackages_latest;
-    plymouth.enable = true;
-    plymouth.theme = "bgrt";
-    initrd.verbose = false;
-    consoleLogLevel = 0;
-    # Run "btrfs inspect-internal map-swapfile -r /swap/swapfile" and replace 533760
-    kernelParams = [ "quiet" "udev.log_level=0" "resume_offset=533760" ];
-    resumeDevice = "/dev/mapper/crypted";
-  };
-
-  swapDevices = [ { device = "/swap/swapfile"; priority = 0; } ];
-
-  systemd.sleep.settings.Sleep = {
-    HibernateDelaySec = "30m";
-  };
-
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
-  };
-
+  # Host identity & regional settings
   networking.hostName = "nixos";
-  networking.networkmanager.enable = true;
-
   time.timeZone = "Europe/Paris";
 
   i18n.defaultLocale = "en_US.UTF-8";
@@ -48,26 +22,24 @@
     LC_TIME = "en_IN";
   };
 
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
+  # Host-level knobs (all desktop, Secure Boot, Bazzite, VM & dev modules live in ./modules)
+  my = {
+    user = {
+      name = "parikshit";
+      description = "Parikshit Nadimpalli";
+    };
+
+    # After partitioning with Disko, run:
+    #   sudo btrfs inspect-internal map-swapfile -r /swap/swapfile
+    # and set the printed integer here to enable hibernation.
+    boot.resumeOffset = null;
+
+    desktop = {
+      compositor = "hyprland"; # "hyprland" | "niri" | "mango"
+      browser = "firefox"; # "firefox" | "chromium"
+      shell = "fish"; # "fish" | "zsh"
+    };
   };
-
-  users.users.parikshit = {
-    isNormalUser = true;
-    description = "parikshit";
-    extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
-    packages = with pkgs; [];
-  };
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nixpkgs.config.allowUnfree = true;
-
-  environment.systemPackages = with pkgs; [
-    vim
-    wget
-    git
-  ];
 
   system.stateVersion = "26.11";
 }

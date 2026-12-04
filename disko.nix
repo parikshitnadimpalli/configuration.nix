@@ -3,12 +3,12 @@
     disk = {
       main = {
         type = "disk";
-        device = "/dev/vda"; # Virt-Manager VirtIO default (change to /dev/sda if using SATA)
+        device = "/dev/nvme0n1"; # Single bare-metal NVMe SSD on Framework Laptop 13
         content = {
           type = "gpt";
           partitions = {
             ESP = {
-              size = "1G";
+              size = "2G"; # Headroom for Lanzaboote Secure Boot UKIs across generations
               type = "EF00";
               content = {
                 type = "filesystem";
@@ -23,8 +23,13 @@
                 type = "luks";
                 name = "crypted";
                 askPassword = true;
+                extraFormatArgs = [
+                  "--type"
+                  "luks2"
+                ];
                 settings = {
                   allowDiscards = true;
+                  bypassWorkqueues = true;
                 };
                 content = {
                   type = "btrfs";
@@ -57,7 +62,11 @@
                         "noatime"
                         "nodatacow"
                       ];
-                      swap.swapfile.size = "8G"; # Lowered from 24G for VM; adjust to match your VM RAM
+                      # Sized for 32 GB RAM hibernation; Disko also registers swapDevices automatically
+                      swap.swapfile = {
+                        size = "36G";
+                        priority = 0;
+                      };
                     };
                   };
                 };
